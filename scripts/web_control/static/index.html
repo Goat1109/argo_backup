@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151725"><title>ARGO · Control</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css"><script src="/app.js" defer></script><script src="/epic-map.js" defer></script><script src="/camera-preview.js" defer></script><script src="/home.js" defer></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">A<span>↗</span></div><p class="eyebrow">ARGO / LOCAL CONTROL</p>
+      <h1>기체와 연결하기</h1><p class="muted">Radxa에서 <code>zweb</code> 실행 시 표시된 접속 코드를 입력하세요.</p>
+      <label for="accessCode">접속 코드</label><input id="accessCode" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="접속 코드 입력">
+      <button class="button primary wide" type="submit">제어 화면 연결 <span>↗</span></button>
+      <p id="loginError" role="alert" class="error-text"></p><div class="login-foot"><span class="dot"></span> 같은 Wi-Fi / 핫스팟에서 접속</div>
+    </form>
+  </div>
+
+  <div id="app" data-view="home" hidden>
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-symbol">A↗</span><span>ARGO <small>CONTROL</small></span></a>
+      <div class="connection"><span id="networkDot" class="dot"></span><span id="networkText">연결 중</span><span class="divider"></span><span id="domainText">ROS —</span></div>
+      <button id="logoutButton" class="text-button">연결 해제</button>
+    </header>
+    <div id="demoBar" class="demo-bar" hidden><strong>DEMO · 가상 상태와 가상 작업</strong><span>실제 센서·FC 명령을 실행하지 않습니다.</span><div id="demoControls"><button data-demo="disarmed">지상</button><button data-demo="position">Position</button><button data-demo="offboard">Offboard</button><button data-demo="stale">수신 끊김</button></div></div>
+    <div class="layout">
+      <aside class="sidebar"><p class="eyebrow">WORKSPACE</p>
+        <nav id="navigation" aria-label="작업 화면">
+          <button class="nav-item active" data-tab="home" aria-current="page"><span class="nav-icon">⌂</span><span>홈</span></button>
+          <button class="nav-item" data-tab="operate"><span class="nav-icon">⌘</span><span>기체 운용</span></button>
+          <button class="nav-item" data-tab="missions"><span class="nav-icon">↗</span><span>임무</span></button>
+          <button class="nav-item" data-tab="data"><span class="nav-icon">◫</span><span>기록·전송</span></button>
+          <button class="nav-item" data-tab="logs"><span class="nav-icon">≡</span><span>실행 로그</span></button>
+          <button class="nav-item" data-tab="diagnostics"><span class="nav-icon">⌁</span><span>PX4 진단</span></button>
+        </nav>
+        <div class="sidebar-note"><span class="small-tag">RC CONTROL</span><p>비행 중 중단은<br><strong>RC8 LOW</strong></p><span>무장·모드 전환·착륙은<br>기존 조종기로 진행합니다.</span></div>
+        <div class="sidebar-bottom"><span class="dot"></span><span id="hostName">Radxa</span></div>
+      </aside>
+
+      <main>
+        <div class="page-heading"><div><p class="eyebrow" id="pageEyebrow">01 / FLIGHT OPERATIONS</p><h1 id="pageTitle">기체 운용</h1></div><div class="clock"><span id="localClock">—</span><small>Asia / Seoul</small></div></div>
+        <section class="operate-summary" aria-label="기체 상태">
+          <div class="operate-state">
+            <strong id="operateStatus" data-tone="wait" role="status">FC 연결 대기</strong>
+            <span id="operateProgress" hidden></span>
+          </div>
+          <dl>
+            <div><dt>비행 모드</dt><dd id="operateMode">—</dd></div>
+            <div><dt>시동</dt><dd id="operateArmed">—</dd></div>
+            <div><dt>배터리</dt><dd id="operateBattery">—</dd></div>
+          </dl>
+        </section>
+        <section class="flight-overview" aria-label="기체 상태">
+          <div class="flight-main"><div class="status-head"><span id="modeBadge" class="mode-badge">FC 대기</span><span id="armedBadge" class="pill">상태 미확인</span></div><div class="flight-title" id="flightHeadline">브리지를 연결하세요</div><p id="flightDescription">기체 상태는 브리지에서 읽어옵니다.</p><div class="overview-bottom"><span class="live-label"><span class="dot" id="telemetryDot"></span><span id="telemetryAge">상태 수신 대기</span></span><span id="rcValue">RC8 —</span></div><div id="epicOverview" class="epic-overview" role="status" hidden>
+            <div><strong id="epicState"></strong><span id="epicNativeState"></span><span id="epicRc"></span><span id="epicProgress"></span></div>
+            <p id="epicReason"></p>
+          </div></div>
+          <div class="battery-block"><div class="metric-label">BATTERY <span id="batteryState">—</span></div><div class="battery-value"><span id="batteryVolts">—</span><small>V</small></div><div class="battery-meta"><span id="batteryPercent">잔량 미확인</span><small>FC 추정</small></div><progress id="batteryBar" max="100" value="0" aria-label="배터리 잔량"></progress></div>
+        </section>
+        <div class="metrics-row">
+          <div class="metric"><span class="metric-label">LIO / VIO</span><strong id="odomHz">— <small>Hz</small></strong><span id="odomDelay">지연 — / — ms</span></div>
+          <div class="metric"><span class="metric-label">MEASUREMENT AGE</span><strong id="odomAge">— <small>ms</small></strong><span id="odomLimit">제한 250 ms</span></div>
+          <div class="metric"><span class="metric-label">HORIZONTAL SPEED</span><strong id="speedValue">— <small>m/s</small></strong><span id="controllerTiming">제어기 연산 — ms</span></div>
+          <div class="metric"><span class="metric-label">FLIGHT HEALTH</span><strong id="healthValue" class="health-text">수신 대기</strong><span id="healthDetail">EV · FC 상태 미확인</span></div>
+        </div>
+        <section class="system-resources" aria-label="Radxa 시스템 사용량">
+          <div class="system-resources-label"><strong>Radxa</strong><span>전체 사용량 · 약 1초 갱신</span></div>
+          <div class="resource-item"><span>CPU</span><strong id="cpuUsage">—</strong><small id="cpuScope">전체 코어 기준</small></div>
+          <div class="resource-item"><span>RAM</span><strong id="ramUsage">—</strong><small id="ramCapacity">— / — GiB</small></div>
+          <div class="resource-item"><span>SSD 여유</span><strong id="ssdFree">—</strong><small id="ssdCapacity">작업공간 저장장치</small></div>
+        </section>
+        <div id="alertBar" class="alert-bar" hidden role="status"></div>
+
+        <section id="tab-home" class="tab-panel" aria-label="비행 홈">
+          <div class="home-readout">
+            <div class="home-flight">
+              <div><span class="home-label">비행 모드</span><strong id="homeMode">—</strong></div>
+              <span id="homeStatus" class="home-status" role="status" data-tone="wait">연결 대기</span>
+            </div>
+            <div class="home-power">
+              <div><span class="home-label">배터리</span><strong id="homeBattery">—</strong></div>
+              <progress id="homeBatteryBar" max="100" aria-label="배터리 잔량"></progress>
+              <div><span class="home-label">예상 잔여</span><strong id="homeRemaining">—</strong></div>
+            </div>
+          </div>
+
+          <div class="home-grid">
+            <section class="home-camera" aria-label="실시간 영상">
+              <div class="home-card-header">
+                <div class="home-video-state">
+                  <span id="homeSignal" class="home-signal" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span id="homeVideoStatus">영상 대기</span>
+                  <span id="homeVideoFps" class="home-video-fps" title="최근 1.5초 동안 브라우저가 수신한 영상 프레임">— fps</span>
+                </div>
+                <div class="home-camera-switch" role="group" aria-label="카메라 선택">
+                  <button type="button" data-home-camera="rear" aria-pressed="true">후방</button>
+                  <button type="button" data-home-camera="front" aria-pressed="false">전방</button>
+                </div>
+              </div>
+              <div class="home-video">
+                <img id="homeVideo" alt="후방 카메라 실시간 영상" hidden>
+                <p id="homeVideoWait">후방 카메라 연결 대기</p>
+              </div>
+              <dl class="home-kinematics">
+                <div><dt title="이륙 지점 기준 상대 고도">고도 <small>H</small></dt><dd id="homeHeight">—</dd></div>
+                <div><dt title="홈 포인트 기준 수평 거리">거리 <small>D</small></dt><dd id="homeDistance">—</dd></div>
+                <div><dt>수평 속도</dt><dd id="homeSpeed">—</dd></div>
+                <div><dt>상하 속도</dt><dd id="homeVertical">—</dd></div>
+              </dl>
+            </section>
+
+            <aside class="home-side" aria-label="위치와 시스템 정보">
+              <div class="home-card-header">
+                <h2>비행 지도</h2><span id="homeHeading">방위 —</span>
+              </div>
+              <div class="home-map">
+                <canvas id="homeMap" aria-label="기체 위치, 방향, 이륙점과 최근 경로"></canvas>
+                <p id="homeMapWait">위치 수신 대기</p>
+              </div>
+              <div class="home-map-legend"><span>⌂ 이륙점</span><span>▲ 기체</span><span id="homeMapScale"></span></div>
+              <dl class="home-system">
+                <div><dt title="외부 위치 추정 측정 시각에서 FC 브리지까지 걸린 시간의 중앙값">EV 지연</dt><dd id="homeEv">—</dd></div>
+                <div><dt>CPU</dt><dd id="homeCpu">—</dd></div>
+                <div><dt>RAM</dt><dd id="homeRam">—</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <div id="tab-operate" class="tab-panel" hidden>
+          <section class="section epic-section">
+            <div class="section-header"><h2>자율탐사</h2></div>
+            <div class="operate-settings">
+              <div class="mission-distance"><label for="epicProfile">탐사 설정</label><select id="epicProfile"><option value="gym">체육관</option><option value="common">공통</option><option value="frontier_whole">프론티어 · 전체</option><option value="frontier_single_floor">프론티어 · 단일 층</option><option value="frontier_single_floor_doorway">프론티어 · 단일 층 (문틈 시험)</option><option value="forest">숲</option><option value="staircase">계단 시험</option></select></div>
+              <form id="speedForm" class="mission-distance"><label for="maxVel">최대 속도 (m/s)</label><input id="maxVel" type="number" min="0" max="5" step="any" inputmode="decimal" required><button class="button subtle" type="submit">저장</button><span id="speedNote" role="status" hidden></span></form>
+            </div>
+            <details class="epic-boundary">
+              <summary>탐사 경계 (m)</summary>
+              <form id="epicBoundaryForm">
+                <p id="epicBoundaryFlight" class="muted"></p>
+                <div id="epicBoundaryFields"></div>
+                <div class="epic-boundary-actions">
+                  <button id="epicBoundarySave" class="button subtle" type="submit" disabled>경계 저장</button>
+                  <button id="epicBoundaryReset" class="button subtle" type="button" disabled>YAML 기본값 복원</button>
+                  <span id="epicBoundaryNote" role="status"></span>
+                </div>
+              </form>
+            </details>
+            <div id="exploreCards" class="bridge-grid"></div>
+          </section>
+          <section class="section">
+            <div class="section-header"><h2>출발점 복귀</h2></div>
+            <div id="rthCards" class="bridge-grid"></div>
+          </section>
+          <section class="section">
+            <div class="section-header"><h2>센서·추정기</h2></div>
+            <div id="sensorCards" class="sensor-grid"></div>
+          </section>
+          <div class="operate-observation">
+            <section id="epicMapPanel" class="epic-map-panel" aria-labelledby="epicMapTitle">
+              <h3 id="epicMapTitle">탐사 지도</h3>
+              <canvas id="epicMapCanvas" aria-label="EPIC 경계 안의 누적 라이다 관측점과 기체의 실제 이동 경로"></canvas>
+              <div class="epic-map-caption">
+                <span>점 · 관측</span><span>점선 · 경계</span><span class="epic-map-track">실선 · 이동</span>
+                <span id="epicMapNote" role="status">지도 대기</span>
+              </div>
+            </section>
+            <details id="cameraPreviewPanel" class="camera-preview-panel">
+              <summary>카메라</summary>
+              <div class="camera-preview-grid">
+                <figure class="camera-preview-view">
+                  <figcaption>전방</figcaption>
+                  <div class="camera-preview-frame"><img id="cameraPreviewImage" alt="전방 카메라 실시간 영상" hidden></div>
+                  <p id="cameraPreviewNote" class="camera-preview-note" role="status">영상 대기</p>
+                </figure>
+                <figure class="camera-preview-view">
+                  <figcaption>후방</figcaption>
+                  <div class="camera-preview-frame"><img id="rearCameraPreviewImage" alt="후방 카메라 실시간 영상" hidden></div>
+                  <p id="rearCameraPreviewNote" class="camera-preview-note" role="status">영상 대기</p>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div id="tab-missions" class="tab-panel" hidden>
+          <section class="section">
+            <div class="section-header"><h2>SUPER 임무</h2></div>
+            <div class="mission-distance"><label for="superDistance">SUPER 전방 거리 (m)</label><input id="superDistance" type="number" inputmode="decimal" min="0" max="20" step="any" value="10" required></div>
+            <div id="missionCards" class="mission-grid"></div>
+          </section>
+          <section class="section">
+            <div class="section-header"><h2>Offboard 시험</h2><span class="section-note">일반 센서 추정기 모드에서 사용</span></div>
+            <div id="offboardCards" class="mission-grid"></div>
+          </section>
+        </div>
+
+        <div id="tab-data" class="tab-panel" hidden>
+          <section class="section"><div class="section-header"><div><span class="step-number">01</span><h2>Bag 녹화</h2></div><span class="section-note">센서는 별도로 먼저 실행하세요</span></div>
+            <div class="recorder"><div class="record-mark"><span></span></div><div class="recorder-copy"><h3>Bag 기록</h3><p>LiDAR · IMU · 전방/후방 카메라 · EPIC 진단</p></div><div class="record-controls"><label for="bagMode">파일 이름 모드</label><select id="bagMode"><option value="bag_livo">fastlivo</option><option value="bag_lio">fastlio</option><option value="bag_superlivo" hidden>superlivo</option><option value="bag_superlio">superlio</option><option value="bag_epic">epic</option></select><button id="recordButton" class="button primary">녹화 시작</button></div></div>
+            <p id="recordDetail" class="footnote">argo_ws/bags / YYMMDD_HHMMSS_모드 · 종료 시 SIGINT로 저장합니다.</p>
+          </section>
+          <section class="section"><div class="section-header"><div><span class="step-number">02</span><h2>zcomm 전송</h2></div><span class="section-note">기존 토픽·보정·수신 서버 설정 사용</span></div><div id="commCards" class="bridge-grid"></div></section>
+          <section class="section"><div class="section-header"><div><span class="step-number">03</span><h2>저장된 Bag</h2></div><button id="refreshBags" class="text-button">목록 새로고침 ↻</button></div><p class="section-intro">저장이 완료된 폴더의 metadata.yaml과 db3/mcap 파일을 함께 받으세요.</p><div id="bagList" class="bag-list"><p class="empty">목록을 불러오는 중</p></div></section>
+        </div>
+
+        <div id="tab-logs" class="tab-panel" hidden>
+          <section class="section"><div class="section-header"><div><span class="step-number">01</span><h2>실행 작업</h2></div><span class="section-note">이 웹 화면이 시작한 프로세스만 관리합니다</span></div><div id="jobList" class="job-list"></div></section>
+          <section class="section"><div class="section-header"><div><span class="step-number">02</span><h2>터미널 로그</h2></div><button id="copyLogs" class="text-button">복사</button></div><select id="logSelect" aria-label="로그를 볼 작업 선택"><option value="">작업을 선택하세요</option></select><p id="epicStopSummary" class="footnote" hidden></p><pre id="logOutput" class="terminal" tabindex="0">실행한 작업의 로그가 여기에 표시됩니다.</pre></section>
+          <section class="section"><div class="section-header"><div><span class="step-number">03</span><h2>활동 기록</h2></div></div><div id="eventList" class="events"></div></section>
+        </div>
+
+        <div id="tab-diagnostics" class="tab-panel" hidden>
+          <section class="section"><div class="section-header"><div><h2>FC 재부팅</h2></div><span class="section-note">착륙·시동 해제 후 사용</span></div><div id="rebootCard" class="bridge-grid"></div><p class="footnote">재부팅 명령 전송 후 웹에서 실행한 센서 추정기·브리지를 자동 종료합니다. 녹화 중이면 저장을 먼저 마칩니다.</p></section>
+          <section class="section"><div class="section-header"><div><span class="step-number">01</span><h2>PX4 USB 진단</h2></div><span class="section-note">지상·비무장 상태에서 사용</span></div><div id="diagnosticCard"></div><p class="footnote">기존 px4 별칭의 USB 콘솔을 사용합니다. 웹에서는 ver all, ver hw, mavlink/ekf2/commander status만 전송합니다. 임의 명령·무장·펌웨어 업로드는 제공하지 않습니다.</p><div id="diagnosticButtons" class="diagnostic-buttons"></div><button id="diagnosticLog" class="text-button">콘솔 로그 보기 →</button></section>
+          <section class="section"><div class="section-header"><div><span class="step-number">02</span><h2>연결 상태</h2></div></div><div id="topicList" class="topic-list"></div><p class="footnote">카메라·PointCloud·odometry를 추가 구독하지 않습니다. 토픽 발행자 존재 여부와 브리지 상태만 조회합니다.</p></section>
+        </div>
+        <footer><span>ARGO CONTROL / RADXA</span><span>웹 연결 종료 ≠ 착륙 · 비행 중 조종권 회수는 RC8 LOW</span></footer>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="confirmDialog"><form method="dialog"><span class="dialog-kicker" id="dialogKicker">작업 확인</span><h2 id="dialogTitle">실행할까요?</h2><p id="dialogText"></p><p class="dialog-detail" id="dialogDetail"></p><div class="dialog-actions"><button class="button" value="cancel">취소</button><button id="confirmButton" class="button primary" value="confirm">실행</button></div></form></dialog>
+</body>
+</html>

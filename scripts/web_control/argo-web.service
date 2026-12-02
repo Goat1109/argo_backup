@@ -1,0 +1,15 @@
+[Unit]
+Description=ARGO web dashboard (no automatic flight jobs)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/argo_ws/scripts/web_control/boot_web.sh
+ExecStop=-/usr/bin/docker exec argo_dev /usr/bin/python3 /root/argo_ws/scripts/web_control/server.py --stop
+Restart=always
+RestartSec=5
+TimeoutStartSec=75
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

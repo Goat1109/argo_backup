@@ -1,0 +1,129 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+- Class: rviz_common/Time
+  Name: Time
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 35; 35; 40
+    Fixed Frame: world
+    Frame Rate: 20
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 30
+    Color: 100; 100; 100
+  - Class: rviz_default_plugins/Path
+    Name: EPIC guide (recorded)
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /mission/exploration_path
+    Color: 0; 220; 255
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Buffer Length: 1
+    Pose Style: None
+  - Class: rviz_default_plugins/Path
+    Name: SUPER polynomial (published, may be rejected)
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /epic_replay/super_polynomial
+    Color: 255; 140; 0
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Buffer Length: 1
+    Pose Style: None
+  - Class: rviz_default_plugins/Path
+    Name: Actual flight (recorded)
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /epic_replay/flown_path
+    Color: 50; 255; 80
+    Alpha: 1
+    Line Style: Billboards
+    Line Width: 0.04
+    Buffer Length: 1
+    Pose Style: None
+  - Class: rviz_default_plugins/PointCloud2
+    Name: LiDAR from recorded poses (display reconstruction)
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /epic_replay/cloud_world
+    Color Transformer: AxisColor
+    Axis: Z
+    Position Transformer: XYZ
+    Style: Points
+    Size (Pixels): 2
+    Decay Time: 60
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/Marker
+    Name: Recorded EPIC / SUPER state
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /epic_replay/status
+  - Class: rviz_default_plugins/Pose
+    Name: Requested SUPER goal (recorded)
+    Enabled: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /zav/super/goal
+    Shape: Arrow
+    Color: 255; 70; 70
+  - Class: rviz_default_plugins/Image
+    Name: Recorded camera
+    Enabled: false
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /camera/image_raw
+    Normalize Range: true
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 18
+      Pitch: 0.8
+      Yaw: 0.8
+      Focal Point:
+        X: 3
+        Y: 0
+        Z: 0
+      Target Frame: world
+Window Geometry:
+  Width: 1280
+  Height: 800

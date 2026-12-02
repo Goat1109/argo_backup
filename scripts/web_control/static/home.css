@@ -1,0 +1,139 @@
+#app[data-view="home"] {
+  --home-bg: var(--canvas);
+  --home-panel: var(--paper);
+  --home-line: var(--line);
+  --home-muted: var(--muted);
+  --home-ink: var(--ink);
+  --home-accent: var(--accent);
+  background: var(--home-bg);
+  color: var(--home-ink);
+  min-height: 100dvh;
+}
+#app[data-view="home"] .layout { display: block; }
+#app[data-view="home"] .sidebar {
+  position: static; width: auto; height: auto; min-height: 0;
+  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  border: 0; border-bottom: 1px solid var(--home-line); background: var(--inset);
+}
+#app[data-view="home"] .sidebar > :not(nav) { display: none; }
+#app[data-view="home"] .sidebar nav {
+  display: flex; align-items: stretch; gap: 4px; width: 100%; max-width: 1460px; margin: 0 auto;
+  overflow-x: auto; scrollbar-width: none;
+}
+#app[data-view="home"] .nav-item {
+  flex: 0 0 auto; width: auto; min-height: 40px; padding: 5px 14px;
+  margin: 0; border-radius: 0; border: 0; border-bottom: 2px solid transparent;
+  color: var(--home-muted); font-size: 13px; white-space: nowrap;
+}
+#app[data-view="home"] .nav-item span:last-child { display: inline; }
+#app[data-view="home"] .nav-item.active {
+  border-bottom-color: var(--home-accent); color: var(--home-accent); background: var(--accent-soft);
+}
+#app[data-view="home"] main { max-width: 1460px; margin: auto; padding: 12px 16px 16px; }
+#app[data-view="home"] main > :is(.page-heading,.flight-overview,.metrics-row,.system-resources,.alert-bar,footer) { display: none; }
+#tab-home { font-variant-numeric: tabular-nums; }
+#tab-home .home-readout {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px 14px;
+  min-height: 50px; padding: 6px 14px; margin-bottom: 10px;
+  background: var(--home-panel); border: 1px solid var(--home-line); border-radius: 12px;
+}
+#tab-home .home-flight, #tab-home .home-power { display: flex; align-items: center; gap: 12px; }
+#tab-home .home-label, #tab-home dt { display: block; color: var(--home-muted); font-size: 11px; line-height: 1.25; white-space: nowrap; }
+#tab-home strong, #tab-home dd { color: var(--home-ink); font-weight: 700; }
+#tab-home .home-status {
+  padding: 2px 8px; border: 1px solid currentColor; border-radius: 7px;
+  color: var(--muted); white-space: nowrap; font-size: 12px; line-height: 1.5;
+}
+#tab-home .home-status[data-tone="good"] { color: var(--home-accent); }
+#tab-home .home-status[data-tone="bad"] { color: var(--accent); border-style: dashed; }
+#tab-home progress {
+  appearance: none; width: 64px; height: 5px; border: 0;
+  border-radius: 5px; color: var(--home-accent); background: var(--home-line);
+}
+#tab-home progress::-webkit-progress-bar { border-radius: 5px; background: var(--home-line); }
+#tab-home progress::-webkit-progress-value { border-radius: 5px; background: currentColor; }
+#tab-home progress::-moz-progress-bar { border-radius: 5px; background: currentColor; }
+#tab-home progress[data-low="true"] { color: var(--accent); }
+#tab-home .home-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 28%);
+  min-height: 360px; height: min(69vh, 680px); gap: 10px;
+}
+#tab-home :is(.home-camera,.home-side) {
+  display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+  border: 1px solid var(--home-line); border-radius: 12px; background: var(--home-panel);
+}
+#tab-home .home-card-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 5px;
+  padding: 5px 12px; min-height: 38px; font-size: 12px;
+}
+#tab-home h2 { margin: 0; font-size: 13px; color: var(--home-ink); }
+#tab-home .home-video-state { display: flex; align-items: center; gap: 8px; color: var(--home-muted); }
+#tab-home .home-video-fps { color: var(--home-ink); font-weight: 700; white-space: nowrap; }
+#tab-home .home-signal { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+#tab-home .home-signal i { display: block; width: 3px; border-radius: 1px; background: var(--line); }
+#tab-home .home-signal i:nth-child(1) { height: 4px; }
+#tab-home .home-signal i:nth-child(2) { height: 6px; }
+#tab-home .home-signal i:nth-child(3) { height: 9px; }
+#tab-home .home-signal i:nth-child(4) { height: 12px; }
+#tab-home .home-signal:not([data-level="0"]) i:nth-child(1),
+#tab-home .home-signal:is([data-level="2"],[data-level="3"],[data-level="4"]) i:nth-child(2),
+#tab-home .home-signal:is([data-level="3"],[data-level="4"]) i:nth-child(3),
+#tab-home .home-signal[data-level="4"] i:nth-child(4) { background: var(--home-accent); }
+#tab-home .home-camera-switch { display: flex; gap: 3px; border-radius: 7px; padding: 2px; background: var(--inset); }
+#tab-home .home-camera-switch button {
+  min-height: 30px; min-width: 53px; padding: 1px 11px; border: 0; border-radius: 5px;
+  font-size: 12px; font-weight: 700; color: var(--home-muted); background: transparent;
+}
+#tab-home .home-camera-switch button[aria-pressed="true"] { color: var(--canvas); background: var(--home-accent); }
+#tab-home :is(.home-video,.home-map) { position: relative; flex: 1; min-height: 0; background: var(--inset); }
+#tab-home .home-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#tab-home :is(.home-video,.home-map) p {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  margin: 0; color: var(--home-muted); font-size: 12px; pointer-events: none;
+}
+#tab-home [hidden] { display: none !important; }
+#tab-home :is(.home-kinematics,.home-system) {
+  display: grid; gap: 0; align-items: center; margin: 0; min-height: 49px;
+  border-top: 1px solid var(--home-line); text-align: center;
+}
+#tab-home .home-kinematics { grid-template-columns: repeat(4, 1fr); }
+#tab-home .home-system { grid-template-columns: repeat(3, 1fr); }
+#tab-home :is(.home-kinematics,.home-system) div + div { border-left: 1px solid var(--home-line); }
+#tab-home dd { margin: 2px 0 0; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+#tab-home dt small { color: var(--home-accent); font-size: 9px; }
+#tab-home #homeHeading { color: var(--home-muted); }
+#tab-home .home-map { background: var(--inset); }
+#tab-home .home-map canvas { position: absolute; width: 100%; height: 100%; }
+#tab-home .home-map-legend {
+  display: flex; gap: 9px; font-size: 10px; padding: 3px 9px;
+  color: var(--home-muted); min-height: 22px; white-space: nowrap;
+}
+#tab-home .home-map-legend span:nth-child(2) { color: var(--home-accent); }
+#tab-home #homeMapScale { margin-left: auto; }
+@media (max-width: 1000px) and (max-height: 550px) and (orientation: landscape) {
+  #app[data-view="home"] .topbar { height: 34px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+  #app[data-view="home"] .brand-symbol { width: 22px; height: 22px; border-radius: 5px; font-size: 11px; }
+  #app[data-view="home"] .brand { font-size: 13px; }
+  #app[data-view="home"] .nav-item { min-height: 34px; padding-block: 2px; }
+  #app[data-view="home"] main {
+    padding: 6px max(10px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  #tab-home .home-readout { min-height: 37px; padding: 3px 9px; margin-bottom: 6px; }
+  #tab-home .home-readout strong { line-height: 1.1; }
+  #tab-home .home-grid { gap: 6px; grid-template-columns: minmax(0, 1fr) minmax(175px, 29%); min-height: 155px; height: calc(100dvh - 131px - env(safe-area-inset-bottom)); }
+  #tab-home .home-card-header { min-height: 33px; padding: 2px 8px; }
+  #tab-home .home-camera-switch button { min-height: 28px; }
+  #tab-home :is(.home-kinematics,.home-system) { min-height: 37px; }
+  #tab-home dd { font-size: 13px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #app[data-view="home"] .nav-item { min-height: 38px; padding-inline: 9px; gap: 5px; font-size: 12px; }
+  #app[data-view="home"] .nav-icon { display: none; }
+  #app[data-view="home"] main { padding: 8px; }
+  #tab-home .home-readout { padding: 6px 8px; flex-wrap: wrap; }
+  #tab-home .home-flight, #tab-home .home-power { gap: 8px; }
+  #tab-home progress { display: none; }
+  #tab-home .home-grid { height: auto; grid-template-columns: minmax(0, 1fr); }
+  #tab-home .home-video { flex: none; aspect-ratio: 16/10; }
+  #tab-home .home-map { min-height: 164px; }
+}

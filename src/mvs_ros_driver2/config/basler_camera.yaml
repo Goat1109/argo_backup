@@ -1,0 +1,7 @@
+basler_camera:
+  ros__parameters:
+    serial_number: "23161086"
+    fps: 30.0
+    raw_fps: 10.0
+    jpeg_quality: 85
+    exposure_limit_us: 10000.0

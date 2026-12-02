@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/Robotics-STAR-Lab/EPIC",
+  "commit": "d73c3150e57d669ac21bcad5c859f52c2827c9ba",
+  "license": "GPL-3.0",
+  "source": "upstream",
+  "modules": ["lidar_map", "pointcloud_topo", "frontier_manager", "exploration_manager", "path_searching"],
+  "integration": [
+    "ROS 2 message and transport compatibility",
+    "SUPER owns local trajectory generation; the adapter publishes EPIC's selected viewpoint and a checked route",
+    "Apply the configured flight-height envelope when admitting viewpoint candidates and checking the guide",
+    "Allow the doorway profile to increase the original cylindrical sampler's vertical resolution independently of the legacy backend",
+    "Run the existing LKH solver in its worker process with a timeout and validate its tour before indexing",
+    "Initialize topology state, guard invalid tour indices, and connect the single selected viewpoint"
+  ]
+}

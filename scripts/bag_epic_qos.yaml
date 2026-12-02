@@ -1,0 +1,211 @@
+# Explicit QoS for sensors, planner outputs, and late-joined retained state.
+/zav/super/trajectory_feedback:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/livox/lidar:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 100
+/livox/imu:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/camera/full/image_raw/compressed:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 100
+/camera/rear/image_raw/compressed:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 100
+/camera/front/diagnostics:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 50
+/zav/epic/status:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/epic/state:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/epic/trigger:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/mission/st10_manual:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/mission/exploration_complete:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/epic/profile_path:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/epic/upstream_viewpoint:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 100
+/epic/profile_cloud:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/viewpoint_centers:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 10
+/mission/exploration_path:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/epic/profile_transform:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/zav/super/entry_goal:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 10
+/zav/super/goal:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/planning_cmd/poly_traj:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/super/controller_status:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/super/rates:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav_real/status:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/super_lio/odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/super_lio/imu/odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/lio/odometry:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/lio/odometry_raw_time:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/argo/super/odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/epic/profile_odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/time_cost:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/rosout:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/epic/decision:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/zav/super/planner_cancel:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/planning/pos_cmd:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/super_lio/processing_time:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/tf:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/parameter_events:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/epic/heartbeat:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav/super/planner_status:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1000
+/zav_real/fc_rate_samples:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 1000
+/zav_real/pilot_sticks:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 100

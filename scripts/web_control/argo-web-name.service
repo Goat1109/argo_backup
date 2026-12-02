@@ -1,0 +1,12 @@
+[Unit]
+Description=ARGO fixed LAN address (argo.local)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/argo_ws/scripts/web_control/publish_name.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
